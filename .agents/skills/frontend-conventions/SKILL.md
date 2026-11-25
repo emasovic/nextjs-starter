@@ -28,6 +28,7 @@ Use these conventions when creating or refactoring code in `frontend/`. Apply th
 - Use `camelCase` for variables, functions, hooks, props, object properties, and ordinary constants. Custom hooks start with `use`; booleans should read clearly as predicates (for example, `isLoading`, `hasAccess`, or `canSubmit`).
 - Use `UPPER_SNAKE_CASE` only for true module-level constants whose values are fixed configuration, not as a blanket rule for every `const` binding.
 - Prefer descriptive names that communicate domain meaning. Reuse established product terms such as experience, occurrence, and participation; do not collapse them into a generic `event` name.
+- Avoid repeating raw string literals for domain values, configuration, or other meaningful identifiers. Define a named constant or TypeScript enum and reuse it; use literal strings directly when an API, framework, or component prop expects a predefined value (for example, a `type="email"` prop). Keep user-facing copy in the existing localization/message system rather than extracting ordinary copy into constants or enums.
 
 ## React Compiler
 
@@ -41,5 +42,6 @@ Use these conventions when creating or refactoring code in `frontend/`. Apply th
 - Use the project's Tailwind CSS utilities and shadcn Base Nova components. Follow `frontend/components.json` and the `frontend-ui` skill for component selection and structure.
 - Use design tokens from `src/app/globals.css` (for example, semantic color utilities such as `bg-background`, `text-foreground`, and `border-border`) instead of hard-coded palette values.
 - Use `cn` to combine a component's default classes with caller-provided `className` values. Keep conditional styling declarative with class utilities and variants.
+- Do not use inline styles (`style` props) in React components. Express styling with Tailwind utilities, component variants, or CSS classes and variables; add shared CSS when a value cannot be represented cleanly with utilities.
 - Let Prettier and `prettier-plugin-tailwindcss` order Tailwind classes; don't manually fight the formatter.
 - Prefer responsive and state variants in utility classes. Add or change global CSS only for shared tokens, base styles, or behavior that is awkward to express with utilities. Avoid one-off inline styles when a class or CSS variable is appropriate.
