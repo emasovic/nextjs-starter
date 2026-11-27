@@ -1,5 +1,6 @@
 node_modules
 .next
 coverage
+storybook-static
 package-lock.json
 src/modules/codegen/generated

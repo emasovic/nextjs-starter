@@ -33,7 +33,11 @@ describe("Translated", () => {
       name: "Find something worth experiencing.",
     });
 
-    expect(heading).toHaveClass("text-4xl", "tracking-normal");
+    expect(heading).toHaveClass(
+      "type-display-lg",
+      "font-heading",
+      "tracking-normal",
+    );
   });
 
   it("uses the active locale", () => {

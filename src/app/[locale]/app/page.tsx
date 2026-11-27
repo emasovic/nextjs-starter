@@ -38,7 +38,7 @@ export default function Home() {
   }, [isError, isUnauthorized, router]);
 
   const pageHeader = (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
+    <header className="max-w-content mx-auto flex w-full items-center justify-between gap-4">
       <Translated
         namespace="registration"
         renderTranslation={(translate) => translate("brand")}
@@ -46,7 +46,7 @@ export default function Home() {
         className="font-semibold"
         component="span"
       />
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center justify-end gap-2">
         <LogoutButton />
         <LanguageSwitcher />
       </div>
@@ -55,9 +55,9 @@ export default function Home() {
 
   if (isPending || isUnauthorized) {
     return (
-      <main className="min-h-screen px-6 py-8" aria-busy="true">
+      <main className="page-layout" aria-busy="true">
         {pageHeader}
-        <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-2xl items-center justify-center text-center">
+        <section className="page-section max-w-reading items-center text-center">
           <Translated
             role="status"
             namespace="home"
@@ -71,9 +71,9 @@ export default function Home() {
 
   if (isError || !user) {
     return (
-      <main className="min-h-screen px-6 py-8">
+      <main className="page-layout">
         {pageHeader}
-        <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-2xl flex-col items-center justify-center text-center">
+        <section className="page-section max-w-reading items-center text-center">
           <Translated
             namespace="home"
             renderTranslation={(translate) => translate("account-error-title")}
@@ -101,14 +101,14 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen px-6 py-8">
+    <main className="page-layout">
       {pageHeader}
-      <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-3xl flex-col justify-center py-12">
+      <section className="page-section max-w-reading">
         <Translated
           namespace="home"
           renderTranslation={(translate) => translate("dashboard-eyebrow")}
           variant="caption"
-          className="text-primary mb-3 font-semibold tracking-[0.18em] uppercase"
+          className="text-brand-accent-foreground tracking-editorial mb-3 font-semibold uppercase"
         />
         <Translated
           namespace="home"
@@ -124,7 +124,7 @@ export default function Home() {
           variant="lead"
           className="mt-4"
         />
-        <section className="bg-card border-border mt-10 rounded-2xl border p-6 sm:p-8">
+        <section className="bg-card text-card-foreground mt-10 rounded-lg border p-4 sm:p-6">
           <Translated
             namespace="home"
             renderTranslation={(translate) => translate("placeholder-title")}
@@ -144,7 +144,7 @@ export default function Home() {
               translate("signed-in-as", { email: user.email })
             }
             variant="small"
-            className="text-muted-foreground mt-6"
+            className="text-muted-foreground mt-6 wrap-anywhere"
           />
         </section>
       </section>

@@ -2,7 +2,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
+  // Browser autofill overlays can be positioned absolutely inside the field.
+  "group/field relative flex w-full gap-2 data-[invalid=true]:text-destructive",
   {
     variants: {
       orientation: {

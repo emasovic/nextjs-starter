@@ -96,7 +96,6 @@
   "confirmation": {
     "eyebrow": "ONE LAST STEP",
     "title": "Confirm your email",
-    "description": "Confirm your email address to finish creating your Plava Zona account.",
     "ready": "Select the button below to confirm that this email address belongs to you.",
     "request-prompt": "Enter the email address you used to register and we’ll send a confirmation link if the account needs one.",
     "confirm": "Confirm email address",

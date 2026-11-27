@@ -12,8 +12,8 @@ export default function ResetPasswordPage({
   searchParams,
 }: ResetPasswordPageProps) {
   return (
-    <main className="min-h-screen px-6 py-8">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
+    <main className="page-layout">
+      <header className="max-w-content mx-auto flex w-full items-center justify-between gap-4">
         <Translated
           component={Link}
           href="/"
@@ -24,12 +24,12 @@ export default function ResetPasswordPage({
         />
         <LanguageSwitcher />
       </header>
-      <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center py-12">
+      <section className="page-section max-w-form">
         <Translated
           namespace="password-reset"
           renderTranslation={(translate) => translate("reset-eyebrow")}
           variant="caption"
-          className="text-primary mb-3 font-semibold tracking-[0.18em] uppercase"
+          className="text-brand-accent-foreground tracking-editorial mb-3 font-semibold uppercase"
         />
         <Translated
           namespace="password-reset"
@@ -46,9 +46,9 @@ export default function ResetPasswordPage({
         <Suspense
           fallback={
             <div className="mt-8 grid gap-5" aria-hidden="true">
-              <div className="bg-muted h-9 animate-pulse rounded-md" />
-              <div className="bg-muted h-9 animate-pulse rounded-md" />
-              <div className="bg-muted h-10 animate-pulse rounded-md" />
+              <div className="bg-muted h-11 rounded-sm motion-safe:animate-pulse" />
+              <div className="bg-muted h-11 rounded-sm motion-safe:animate-pulse" />
+              <div className="bg-muted h-11 rounded-sm motion-safe:animate-pulse" />
             </div>
           }
         >

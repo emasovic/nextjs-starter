@@ -47,12 +47,12 @@ export function ConfirmEmailPanel({ token }: { token?: string }) {
   const showResendForm = !token || confirmMutation.isError;
 
   return (
-    <div className="mt-8 grid gap-5">
+    <div className="mt-4 grid gap-5">
       {!showResendForm ? (
         <>
           <Translated
             namespace="confirmation"
-            variant="small"
+            variant="body"
             className="text-muted-foreground"
             renderTranslation={(translate) => translate("ready")}
           />
@@ -70,7 +70,7 @@ export function ConfirmEmailPanel({ token }: { token?: string }) {
         <>
           <Translated
             namespace="confirmation"
-            variant="small"
+            variant="body"
             className="text-muted-foreground"
             renderTranslation={(translate) => translate("request-prompt")}
           />

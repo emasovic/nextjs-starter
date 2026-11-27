@@ -18,6 +18,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `src/app/[locale]/page.tsx`. The page auto-updates as you edit the file.
 
+## Design system
+
+Run `npm run storybook` and open [localhost:6006](http://localhost:6006) to browse the Grounded palette, typography, spacing, component states, and scrollable dialogs. Storybook loads the app stylesheet and local fonts and runs independently of the backend.
+
+Run `npm run build-storybook` to generate the static catalog in `storybook-static/`.
+
 ## Languages
 
 The app supports Serbian (Latin script) and English. `/` selects from the browser language when possible and falls back to Serbian; the explicit routes are `/sr` and `/en`. Update the dictionaries in `src/messages/` when adding or changing UI copy.

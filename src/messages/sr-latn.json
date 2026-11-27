@@ -96,7 +96,6 @@
   "confirmation": {
     "eyebrow": "JOŠ SAMO JEDAN KORAK",
     "title": "Potvrdite imejl",
-    "description": "Potvrdite imejl adresu da biste završili kreiranje naloga na Plavoj Zoni.",
     "ready": "Izaberite dugme ispod da potvrdite da je ova imejl adresa vaša.",
     "request-prompt": "Unesite imejl adresu koju ste koristili pri registraciji. Poslaćemo link za potvrdu ako je nalogu potrebna.",
     "confirm": "Potvrdi imejl adresu",

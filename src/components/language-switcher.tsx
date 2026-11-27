@@ -3,6 +3,7 @@
 import { Translated } from "@/components/translated";
 import { Typography } from "@/components/ui/typography";
 import { Link, usePathname } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 
 const languages = [
@@ -42,11 +43,12 @@ export function LanguageSwitcher() {
             renderTranslation={(translate) => translate(message)}
             variant="small"
             aria-current={currentLocale === locale ? "page" : undefined}
-            className={
+            className={cn(
+              "inline-flex min-h-11 min-w-11 items-center justify-center px-1 transition-colors motion-reduce:transition-none",
               currentLocale === locale
-                ? "text-foreground font-semibold"
-                : "text-muted-foreground hover:text-foreground transition-colors"
-            }
+                ? "text-foreground font-semibold underline underline-offset-4"
+                : "text-muted-foreground hover:text-foreground",
+            )}
           />
         </Typography>
       ))}

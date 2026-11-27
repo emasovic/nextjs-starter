@@ -5,8 +5,8 @@ import { Link } from "@/i18n/navigation";
 
 export default async function ForgotPasswordPage() {
   return (
-    <main className="min-h-screen px-6 py-8">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
+    <main className="page-layout">
+      <header className="max-w-content mx-auto flex w-full items-center justify-between gap-4">
         <Translated
           component={Link}
           href="/"
@@ -17,12 +17,12 @@ export default async function ForgotPasswordPage() {
         />
         <LanguageSwitcher />
       </header>
-      <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center py-12">
+      <section className="page-section max-w-form">
         <Translated
           namespace="password-reset"
           renderTranslation={(translate) => translate("forgot-eyebrow")}
           variant="caption"
-          className="text-primary mb-3 font-semibold tracking-[0.18em] uppercase"
+          className="text-brand-accent-foreground tracking-editorial mb-3 font-semibold uppercase"
         />
         <Translated
           namespace="password-reset"

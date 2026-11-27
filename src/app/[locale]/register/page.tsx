@@ -5,8 +5,8 @@ import { Link } from "@/i18n/navigation";
 
 export default function RegisterPage() {
   return (
-    <main className="min-h-screen px-6 py-8">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
+    <main className="page-layout">
+      <header className="max-w-content mx-auto flex w-full items-center justify-between gap-4">
         <Translated
           component={Link}
           href="/"
@@ -17,12 +17,12 @@ export default function RegisterPage() {
         />
         <LanguageSwitcher />
       </header>
-      <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center py-12">
+      <section className="page-section max-w-form">
         <Translated
           namespace="registration"
           renderTranslation={(translate) => translate("eyebrow")}
           variant="caption"
-          className="text-primary mb-3 font-semibold tracking-[0.18em] uppercase"
+          className="text-brand-accent-foreground tracking-editorial mb-3 font-semibold uppercase"
         />
         <Translated
           namespace="registration"
@@ -42,7 +42,7 @@ export default function RegisterPage() {
           namespace="registration"
           renderTranslation={(translate) => translate("login-link")}
           variant="small"
-          className="text-primary mt-6 text-center underline underline-offset-4"
+          className="text-primary mt-4 text-center underline underline-offset-4 sm:mt-6"
           href="/login"
         />
       </section>

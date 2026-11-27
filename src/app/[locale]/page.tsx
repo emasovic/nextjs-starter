@@ -10,8 +10,8 @@ export const instant = false;
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen px-6 py-8">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
+    <main className="page-layout">
+      <header className="max-w-content mx-auto flex w-full items-center justify-between gap-4">
         <Translated
           namespace="registration"
           renderTranslation={(translate) => translate("brand")}
@@ -21,12 +21,12 @@ export default function LandingPage() {
         />
         <LanguageSwitcher />
       </header>
-      <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-2xl flex-col items-center justify-center text-center">
+      <section className="page-section max-w-reading items-center text-center">
         <Translated
           namespace="landing"
           renderTranslation={(translate) => translate("eyebrow")}
           variant="caption"
-          className="text-primary mb-5 font-semibold tracking-[0.2em] uppercase"
+          className="text-brand-accent-foreground tracking-editorial mb-4 font-semibold uppercase sm:mb-5"
         />
         <Translated
           namespace="landing"
@@ -38,9 +38,9 @@ export default function LandingPage() {
           namespace="landing"
           renderTranslation={(translate) => translate("description")}
           variant="lead"
-          className="mt-6"
+          className="mt-4 sm:mt-6"
         />
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
           <RegisterDialog
             trigger={
               <Translated
@@ -68,7 +68,7 @@ export default function LandingPage() {
           namespace="landing"
           renderTranslation={(translate) => translate("confirmation-link")}
           variant="small"
-          className="text-primary mt-6 underline underline-offset-4"
+          className="text-primary mt-4 underline underline-offset-4 sm:mt-6"
         />
       </section>
     </main>

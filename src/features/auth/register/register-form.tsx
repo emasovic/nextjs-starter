@@ -4,6 +4,7 @@ import { Form, FormInput, FormSubmitButton } from "@/components/form";
 import { Translated } from "@/components/translated";
 import { useZodForm } from "@/hooks/use-zod-form";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { useAuthControllerRegisterMutation } from "@/modules/codegen/generated/auth/@tanstack/react-query.gen";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -13,7 +14,7 @@ import {
 } from "./register-form.schema";
 
 export function RegisterForm({
-  className = "mt-8 grid gap-5",
+  className = "mt-6 grid gap-4",
 }: {
   className?: string;
 }) {
@@ -81,19 +82,25 @@ export function RegisterForm({
   }
 
   return (
-    <Form methods={form} onSubmit={register} className={className}>
-      <FormInput
-        name="firstName"
-        label={t("first-name-label")}
-        autoComplete="given-name"
-        required
-      />
-      <FormInput
-        name="lastName"
-        label={t("last-name-label")}
-        autoComplete="family-name"
-        required
-      />
+    <Form
+      methods={form}
+      onSubmit={register}
+      className={cn("@container", className)}
+    >
+      <div className="grid gap-5 @xs:grid-cols-2">
+        <FormInput
+          name="firstName"
+          label={t("first-name-label")}
+          autoComplete="given-name"
+          required
+        />
+        <FormInput
+          name="lastName"
+          label={t("last-name-label")}
+          autoComplete="family-name"
+          required
+        />
+      </div>
       <FormInput
         name="email"
         type="email"

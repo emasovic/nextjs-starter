@@ -13,8 +13,8 @@ export function DialogTitle({
     <DialogPrimitive.Title data-slot="dialog-title" {...props}>
       <Typography
         component="span"
-        variant="body"
-        className={cn("font-heading leading-none font-medium", className)}
+        variant="h2"
+        className={cn("wrap-anywhere", className)}
       >
         {children}
       </Typography>

@@ -27,19 +27,19 @@ export function SensitiveInput({
         {...props}
         type={isRevealed ? "text" : "password"}
         disabled={disabled}
-        className={cn("pr-10", className)}
+        className={cn("pr-12", className)}
       />
       <Button
         type="button"
         variant="ghost"
-        size="icon-sm"
-        className="text-muted-foreground absolute top-1/2 right-1 -translate-y-1/2"
+        size="icon"
+        className="text-muted-foreground absolute inset-y-0 right-0"
         aria-label={t(isRevealed ? "hide-password" : "show-password")}
         aria-pressed={isRevealed}
         disabled={disabled}
         onClick={toggleVisibility}
       >
-        {isRevealed ? <EyeOffIcon /> : <EyeIcon />}
+        {isRevealed ? <EyeOffIcon aria-hidden /> : <EyeIcon aria-hidden />}
       </Button>
     </div>
   );
