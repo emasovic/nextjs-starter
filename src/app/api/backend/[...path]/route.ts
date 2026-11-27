@@ -1,37 +1,23 @@
 import { getAccessToken } from "@/lib/auth/access-token-cookie";
+import { fetchBackend, forwardBackendResponse } from "@/lib/backend-proxy";
 
 type HandlerContext = {
   params: Promise<{ path: string[] }>;
 };
 
-const forwardedRequestHeaders = [
-  "accept",
-  "content-type",
-  "if-match",
-  "if-none-match",
-  "idempotency-key",
-];
-
-const forwardedResponseHeaders = [
-  "cache-control",
-  "content-type",
-  "etag",
-  "last-modified",
-];
+const forwardedAuthPosts = new Set([
+  "register",
+  "confirm-email",
+  "resend-confirmation",
+  "forgot-password",
+  "reset-password",
+]);
 
 async function proxyRequest(request: Request, context: HandlerContext) {
-  const apiBaseUrl = process.env.NEST_API_URL;
-
-  if (!apiBaseUrl) {
-    return Response.json(
-      { message: "The NestJS API URL is not configured." },
-      { status: 500 },
-    );
-  }
-
   const { path } = await context.params;
 
   if (
+    !path.length ||
     path.some(
       (segment) =>
         !segment ||
@@ -44,46 +30,25 @@ async function proxyRequest(request: Request, context: HandlerContext) {
     return Response.json({ message: "Invalid API path." }, { status: 400 });
   }
 
-  const upstreamUrl = new URL(
-    `${path.map(encodeURIComponent).join("/")}${new URL(request.url).search}`,
-    `${apiBaseUrl.replace(/\/+$/, "")}/`,
-  );
-  const headers = new Headers();
-
-  for (const name of forwardedRequestHeaders) {
-    const value = request.headers.get(name);
-    if (value) headers.set(name, value);
+  const isAuth = path[0].toLowerCase() === "auth";
+  if (
+    isAuth &&
+    (path[0] !== "auth" ||
+      path.length !== 2 ||
+      !(
+        (request.method === "GET" && path[1] === "me") ||
+        (request.method === "POST" && forwardedAuthPosts.has(path[1]))
+      ))
+  ) {
+    return Response.json({ message: "API route not found." }, { status: 404 });
   }
 
-  const accessToken = await getAccessToken();
-  if (accessToken) headers.set("authorization", `Bearer ${accessToken}`);
-
-  const method = request.method.toUpperCase();
-  const body =
-    method === "GET" || method === "HEAD"
-      ? undefined
-      : await request.arrayBuffer();
-  const upstreamResponse = await fetch(upstreamUrl, {
-    method,
-    headers,
-    body,
-    cache: "no-store",
-  });
-  const responseHeaders = new Headers();
-
-  for (const name of forwardedResponseHeaders) {
-    const value = upstreamResponse.headers.get(name);
-    if (value) responseHeaders.set(name, value);
-  }
-
-  return new Response(upstreamResponse.body, {
-    status: upstreamResponse.status,
-    headers: responseHeaders,
-  });
+  const token = await getAccessToken();
+  const response = await fetchBackend(request, path, token);
+  return forwardBackendResponse(response, isAuth || Boolean(token));
 }
 
 export const GET = proxyRequest;
-export const HEAD = proxyRequest;
 export const POST = proxyRequest;
 export const PUT = proxyRequest;
 export const PATCH = proxyRequest;

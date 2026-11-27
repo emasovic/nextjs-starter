@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import type { ReactNode } from "react";
 import { type FieldValues, useFormContext } from "react-hook-form";
 import {
   Field,
@@ -9,6 +10,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { SensitiveInput } from "@/components/ui/sensitive-input";
 
 type FormInputProps = Omit<
   React.ComponentProps<typeof Input>,
@@ -23,8 +25,8 @@ type FormInputProps = Omit<
   | "value"
 > & {
   name: string;
-  label: string;
-  description?: string;
+  label: ReactNode;
+  description?: ReactNode;
 };
 
 export function FormInput({
@@ -40,18 +42,31 @@ export function FormInput({
   const descriptionId = description ? `${id}-description` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [descriptionId, errorId].filter(Boolean).join(" ");
+  const { type, ...inputProps } = props;
 
   return (
     <Field data-invalid={Boolean(error)} data-disabled={disabled}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Input
-        {...register(name)}
-        {...props}
-        id={id}
-        disabled={disabled}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy || undefined}
-      />
+      {type === "password" ? (
+        <SensitiveInput
+          {...register(name)}
+          {...inputProps}
+          id={id}
+          disabled={disabled}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy || undefined}
+        />
+      ) : (
+        <Input
+          {...register(name)}
+          {...inputProps}
+          type={type}
+          id={id}
+          disabled={disabled}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy || undefined}
+        />
+      )}
       {description && (
         <FieldDescription id={descriptionId}>{description}</FieldDescription>
       )}

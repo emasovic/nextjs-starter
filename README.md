@@ -24,11 +24,11 @@ The app supports Serbian (Latin script) and English. `/` selects from the browse
 
 ## NestJS API
 
-Copy `.env.example` to `.env.local` and set `NEST_API_URL` to the NestJS API base URL, including its global prefix (for example, `http://localhost:3001/api`).
+Copy `.env.example` to `.env.local`. Set `NEST_API_URL` to the NestJS API base URL, including its global prefix (for example, `http://localhost:3001/api`). Set `NEXT_PUBLIC_API_BASE_URL` to the same-origin frontend API proxy path (default `/api/backend`) so generated requests use the BFF and its HttpOnly cookie handling.
 
 Client requests use `apiFetch("/experiences")` or a TanStack Query key such as `queryKey: ["/experiences"]`. The browser calls the same-origin `/api/backend` route; that route reads the `access_token` HttpOnly cookie and forwards it to NestJS as a bearer token. Public API requests are forwarded without an Authorization header when no token is set.
 
-Use the server-only `setAccessToken` and `clearAccessToken` helpers from `src/lib/auth/access-token-cookie.ts` in the future login and logout handlers. Keep tokens out of client code and browser storage.
+The generated browser login mutation calls `POST /api/backend/auth/login`. The dedicated handler sets the HttpOnly cookie and returns the signed-in user. Code generation uses this browser response shape and reuses the NestJS request schema. The login form clears cached account data before navigating to the signed-in app. `POST /api/auth/logout` clears the cookie.
 
 ## Forms
 

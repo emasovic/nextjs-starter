@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import type { ReactNode } from "react";
 import { type FieldValues, useFormContext } from "react-hook-form";
 import {
   Field,
@@ -23,8 +24,8 @@ type FormTextareaProps = Omit<
   | "value"
 > & {
   name: string;
-  label: string;
-  description?: string;
+  label: ReactNode;
+  description?: ReactNode;
 };
 
 export function FormTextarea({

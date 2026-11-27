@@ -1,33 +1,41 @@
 "use client";
 
-import { useFormContext } from "react-hook-form";
 import { Button } from "@/components/ui/button";
+import { useFormContext } from "react-hook-form";
+import { Spinner } from "../ui/spinner";
 
 type FormSubmitButtonProps = Omit<
   React.ComponentProps<typeof Button>,
   "type"
 > & {
-  pendingText?: string;
+  isPending?: boolean;
 };
 
 export function FormSubmitButton({
   children,
   disabled,
-  pendingText,
+  isPending,
   ...props
 }: FormSubmitButtonProps) {
   const {
     formState: { isSubmitting },
   } = useFormContext();
+  const pending = isPending ?? isSubmitting;
 
   return (
     <Button
       {...props}
       type="submit"
-      disabled={disabled || isSubmitting}
-      aria-busy={isSubmitting}
+      disabled={disabled || pending}
+      aria-busy={pending}
     >
-      {isSubmitting ? (pendingText ?? children) : children}
+      {pending ? (
+        <>
+          {children} <Spinner />
+        </>
+      ) : (
+        children
+      )}
     </Button>
   );
 }

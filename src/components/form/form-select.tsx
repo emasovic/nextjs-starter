@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import type { ReactNode } from "react";
 import {
   type FieldValues,
   useController,
@@ -22,15 +23,15 @@ import {
 
 export type FormSelectOption = {
   value: string;
-  label: string;
+  label: ReactNode;
   disabled?: boolean;
 };
 
 type FormSelectProps = {
   name: string;
-  label: string;
-  description?: string;
-  placeholder: string;
+  label: ReactNode;
+  description?: ReactNode;
+  placeholder: ReactNode;
   options: FormSelectOption[];
   disabled?: boolean;
 };

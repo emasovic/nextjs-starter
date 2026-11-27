@@ -5,56 +5,77 @@ import {
   QueryCache,
   QueryClient,
   QueryClientProvider,
-  type QueryFunction,
 } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { apiFetch } from "@/lib/api-fetch";
+import { authControllerMeQueryKey } from "@/modules/codegen/generated/auth/@tanstack/react-query.gen";
 
-
-const defaultQueryFn: QueryFunction = ({ queryKey, signal }) => {
-  const path = queryKey[0];
-
-  if (typeof path !== "string") {
-    throw new Error("The first query key item must be an API path.");
+function isUnauthorizedError(error: unknown) {
+  if (typeof error !== "object" || error === null) {
+    return false;
   }
 
-  return apiFetch(path, { signal });
-};
+  if (!("statusCode" in error)) {
+    return false;
+  }
 
-function notifyRequestError(error: unknown) {
+  return error.statusCode === 401;
+}
+
+function notifyRequestError(
+  error: unknown,
+  fallback = "Something went wrong. Please try again.",
+) {
   if (typeof window === "undefined") return;
   if (error instanceof Error && error.name === "AbortError") return;
 
-  toast.error(
+  const message =
     error instanceof Error
       ? error.message
-      : "Something went wrong. Please try again.",
-  );
+      : typeof error === "object" &&
+          error !== null &&
+          "message" in error &&
+          typeof error.message === "string"
+        ? error.message
+        : fallback;
+
+  toast.error(message);
 }
 
 function createQueryClient() {
-  return new QueryClient({
-    defaultOptions: {
-      queries: {
-        queryFn: defaultQueryFn,
-      },
-    },
+  const queryClient = new QueryClient({
     queryCache: new QueryCache({
       onError: (error, query) => {
         if (query.meta?.suppressToast !== true) {
-          notifyRequestError(error)
-        };
+          notifyRequestError(error);
+        }
       },
     }),
     mutationCache: new MutationCache({
       onError: (error, _variables, _context, mutation) => {
         if (mutation.meta?.suppressToast !== true) {
-          notifyRequestError(error)
-        };
+          const fallback = mutation.meta?.errorFallback;
+          notifyRequestError(
+            error,
+            typeof fallback === "string" ? fallback : undefined,
+          );
+        }
       },
     }),
   });
+
+  queryClient.setQueryDefaults(authControllerMeQueryKey(), {
+    meta: { suppressToast: true },
+    retry: (failureCount, error) => {
+      if (isUnauthorizedError(error)) {
+        return false;
+      }
+
+      return failureCount < 3;
+    },
+  });
+
+  return queryClient;
 }
 
 export function QueryProvider({
@@ -63,8 +84,6 @@ export function QueryProvider({
   const [queryClient] = useState(createQueryClient);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }

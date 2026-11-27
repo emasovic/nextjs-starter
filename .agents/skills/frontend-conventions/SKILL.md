@@ -16,9 +16,13 @@ Use these conventions when creating or refactoring code in `frontend/`. Apply th
 
 ## Readability and responsibility
 
+- Render localized JSX through `Translated` from `src/components/translated`. It creates the requested component and passes the translated content as its children. It defaults to `Typography`. Pass the namespace and use the translator injected into `renderTranslation` instead of initializing `useTranslations` for translated JSX; pass component props such as `variant`, `className`, `href`, or `onClick` directly to `Translated`.
+- Use `useTranslations` directly when an API needs a string, including validation messages, toast content, form labels and descriptions, and accessibility attributes. Avoid rendering `t(...)` directly as JSX text. Use `Typography` for non-localized text blocks.
 - Optimize code for readability first. Prefer clear names, straightforward control flow, and explicit steps over compressed expressions, clever abstractions, or premature optimization.
+- Put `return` statements on their own lines inside braced blocks. Avoid inline returns such as `if (!value) return;`; simple expression-bodied arrow callbacks are fine when they do not use a `return` statement.
 - Keep each file focused on one clear responsibility. Split large components and complex logic into smaller components, hooks, or focused modules; do not keep unrelated helpers or responsibilities together just to reduce the file count.
 - Keep utility modules cohesive: group helpers by domain or purpose, and split unrelated utilities into separate files instead of growing a catch-all `utils` module. Keep a helper close to its only consumer until it is genuinely shared.
+- Keep form validation schemas outside component files in colocated `*.schema.ts` files. For localized validation messages, accept a typed translation function or translated messages as schema factory arguments; keep React hooks in component or hook files.
 - Extract logic when doing so makes behavior easier to understand, reuse, or change. Avoid both monolithic files and unnecessary fragmentation into tiny files with no meaningful responsibility of their own.
 - Keep UI rendering, stateful behavior, and data/API work separated where that improves clarity. Use a custom hook for reusable client-side behavior and a focused library module for shared non-UI logic.
 

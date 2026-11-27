@@ -1,12 +1,12 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["sr-Latn", "en"],
-  defaultLocale: "sr-Latn",
+  locales: ["sr-latn", "en"],
+  defaultLocale: "sr-latn",
   localePrefix: {
     mode: "always",
     prefixes: {
-      "sr-Latn": "/sr",
+      "sr-latn": "/sr",
     },
   },
 });

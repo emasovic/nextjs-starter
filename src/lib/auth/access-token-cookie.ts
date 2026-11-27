@@ -23,5 +23,8 @@ export async function setAccessToken(token: string, expiresAt?: Date) {
 }
 
 export async function clearAccessToken() {
-  (await cookies()).delete(ACCESS_TOKEN_COOKIE);
+  (await cookies()).set(ACCESS_TOKEN_COOKIE, "", {
+    ...cookieOptions,
+    maxAge: 0,
+  });
 }

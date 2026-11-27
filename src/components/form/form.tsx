@@ -27,6 +27,7 @@ export function Form<
   methods,
   onSubmit,
   children,
+  method = "post",
   noValidate = true,
   ...props
 }: FormProps<TInput, TContext, TOutput>) {
@@ -34,6 +35,7 @@ export function Form<
     <FormProvider {...methods}>
       <form
         {...props}
+        method={method}
         noValidate={noValidate}
         onSubmit={methods.handleSubmit(onSubmit)}
       >
